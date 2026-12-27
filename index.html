@@ -12,13 +12,14 @@
   <meta property="og:url" content="https://eschultze.github.io/tinycai/">
   <meta property="og:image" content="https://eschultze.github.io/tinycai/social.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8dfd0'/%3E%3Cpath d='M22 58V26h20v32z' fill='%23aeb6c6'/%3E%3Cpath d='M22 26 32 8l10 18z' fill='%238d8f96'/%3E%3Ccircle cx='32' cy='33' r='6' fill='%23fffaf0'/%3E%3Cpath d='M32 29v4h3' stroke='%233b4250' stroke-width='1.8' fill='none'/%3E%3Cpath d='M28 58v-8a4 4 0 0 1 8 0v8z' fill='%237b4a34'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-BZBaepke.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CGjlffdk.css">
+  <script type="module" crossorigin src="./assets/index-Blq8APhL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-40oEdFFE.css">
 </head>
 <body>
   <main id="app">
     <div id="map" role="application"></div>
     <canvas id="wind" aria-hidden="true"></canvas>
+    <canvas id="floodmap" aria-hidden="true"></canvas>
     <canvas id="water" aria-hidden="true"></canvas>
     <canvas id="life" aria-hidden="true"></canvas>
     <div class="labels" id="labels"></div>
@@ -49,11 +50,21 @@
       <button class="ctl" type="button" data-zoom="in">+</button>
       <button class="ctl" type="button" data-zoom="out">−</button>
       <button class="ctl ctl-home" type="button" data-zoom="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 5l8 6.2V19a1 1 0 0 1-1 1h-5v-5h-4v5H5a1 1 0 0 1-1-1z"/></svg></button>
+      <button class="ctl" id="flood" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13V9.5L12 4l7 5.5V13M10 13v-3h4v3M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 21c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></button>
       <button class="ctl" id="flow" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></button>
     </div>
     <div class="scale" aria-hidden="true"><svg class="compass" viewBox="-15 -15 30 30"><g id="needle"><path d="M0-11 3.4 0H-3.4z" fill="#b55b3d"/><path d="M0 11 3.4 0H-3.4z" fill="currentColor" opacity=".35"/></g></svg><div class="scale-bar" id="scaleBar"><span></span></div></div>
     <div class="hint is-hidden" id="hint"></div>
     <aside class="minimap" id="minimap"><img id="miniImg" src="./overview-day.webp" alt="" draggable="false"><div class="minimap-view" id="miniView"></div></aside>
+    <section class="flood-card" id="floodCard" aria-live="polite" hidden>
+      <button class="modal-close" id="floodClose" type="button">×</button>
+      <h2 id="floodTitle"></h2>
+      <p class="flood-peak"><b id="floodPeak"></b><span id="floodWhen"></span></p>
+      <p class="flood-more" id="floodStats"></p>
+      <div class="flood-key"><i></i><span id="floodShallow"></span><span id="floodDeep"></span></div>
+      <details><summary id="floodHow"></summary><p id="floodNote"></p>
+        <p class="flood-src"><a href="https://www.saosebastiaodocai.rs.gov.br/site/2024/05/03/sao-sebastiao-do-cai-enfrenta-a-maior-enchente-de-seus-149-anos-de-historia/" target="_blank" rel="noreferrer">Prefeitura</a><a href="https://rigeo.sgb.gov.br/handle/doc/24364" target="_blank" rel="noreferrer">SGB</a><a href="https://doi.org/10.5281/zenodo.13227745" target="_blank" rel="noreferrer">UFRGS (Possantti et al., CC BY 4.0)</a></p></details>
+    </section>
     <section class="walk" id="walk" aria-live="polite" hidden>
       <button class="modal-close" id="walkClose" type="button">×</button>
       <h2 id="walkTitle"></h2><p id="walkText"></p>
